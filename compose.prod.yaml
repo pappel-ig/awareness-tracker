@@ -1,0 +1,59 @@
+services:
+  frontend:
+    network_mode: host
+    depends_on:
+      - backend
+    environment:
+      BACKEND_UPSTREAM: "127.0.0.1:8080"
+      TURNSTILE_SITE_KEY: ${TURNSTILE_SITE_KEY}
+    ports:
+      - "0.0.0.0:80:80"
+      - "0.0.0.0:443:443"
+    image: ghcr.io/pappel-ig/awareness-tracker/frontend:latest
+    volumes:
+      - ./fullchain.pem:/etc/nginx/certs/fullchain.pem:ro
+      - ./privkey.pem:/etc/nginx/certs/privkey.pem:ro
+  backend:
+    network_mode: host
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      - postgres
+    volumes:
+      - ./fullchain.pem:/etc/letsencrypt/live/fullchain.pem
+      - ./privkey.pem:/etc/letsencrypt/live/privkey.pem
+      - ./GeoLite2-ASN.mmdb:/opt/ASN.mmdb
+      - ./GeoLite2-City.mmdb:/opt/CITY.mmdb
+    image: ghcr.io/pappel-ig/awareness-tracker/backend:latest
+    environment:
+      BIND_ADDR: "0.0.0.0:8080"
+      ORIGIN: ${HOSTNAME}
+      CORS: ${HOSTNAME}
+      TLS_CERT_PATH: "/etc/letsencrypt/live/fullchain.pem"
+      TLS_KEY_PATH: "/etc/letsencrypt/live/privkey.pem"
+      SMTP_SERVER: ${SMTP_SERVER}
+      SMTP_PORT: ${SMTP_PORT}
+      SMTP_USERNAME: ${SMTP_USERNAME}
+      SMTP_PASSWORD: ${SMTP_PASSWORD}
+      SMTP_NAME: ${SMTP_NAME}
+      SMTP_FROM: ${SMTP_FROM}
+      DATABASE_URL: "postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@localhost:5432/${POSTGRES_DB}"
+      HIBP_API_KEY: ${HIBP_API_KEY}
+      TURNSTILE_SECRET_KEY: ${TURNSTILE_SECRET_KEY}
+      GEOIP_CITY_DB: /opt/CITY.mmdb
+      GEOIP_ASN_DB: /opt/ASN.mmdb
+
+  postgres:
+    network_mode: host
+    image: docker.io/library/postgres:18-trixie
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+
+volumes:
+  pgdata:
