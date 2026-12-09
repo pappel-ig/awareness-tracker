@@ -5,3 +5,5 @@ certs
 /.env
 /backend/GeoLite2-ASN.mmdb
 /backend/GeoLite2-City.mmdb
+/analytics/surveys.csv
+/analytics/surveys.ipynb

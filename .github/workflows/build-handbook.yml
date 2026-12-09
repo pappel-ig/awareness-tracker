@@ -1,0 +1,29 @@
+name: Build Handbook
+
+on:
+  push:
+    branches: [ "main" ]
+    paths:
+      - 'HANDBUCH.md'
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Checkout md-to-pdf cli
+        run: wget https://github.com/IBM/md-to-pdf/releases/download/v1.7.0/md_to_pdf-1.7.0-py3-none-any.whl
+      - name: install wheel
+        run: pip install md_to_pdf-*.whl
+      - name: generate pdf
+        run: md2pdf HANDBUCH.md
+
+      - name: Create release with handbook
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view handbuch-latest >/dev/null 2>&1 || gh release create handbuch-latest --title "Handbuch"
+          gh release upload handbuch-latest HANDBUCH.pdf --clobber
