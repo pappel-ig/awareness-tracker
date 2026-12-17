@@ -20,43 +20,51 @@
 ## 0. Awareness Tracker System
 
 ## 0.1 Ausgangslage und Motivation
-Organisationen sind ständig Angriffen ausgesetzt. Dabei suchen sich Angreifer stets das schwächste Glied. Dabei sind längst nicht nur IT-Systeme betroffen, denn auch Menschen können als Einfallstor ausgenutzt werden.
-Bei sogenannten Social-Engineering-Angriffen werden Menschen getäuscht und ermöglichen Angreifern so unbewusst direkten Zugang zu IT-Systemen. Typische Beispiele sind modifizierte USB-Sticks mit verlockenden Inhalten („Gehaltsrunde 2027”) oder Phishing-Angriffe, bei denen Personen ungelesene Teams-Nachrichten per E-Mail erhalten.
-Dabei ist die „Security Awareness” innerhalb von Organisationen nicht homogen. Daher ist es wichtig, die Security Awareness regelmäßig zu messen und zu schulen. Klassische Schulungsmaßnahmen bleiben oft abstrakt und fern des Alltags.
-Dabei unterschätzen Menschen oft, welche digitalen Spuren sie hinterlassen, und manchmal gibt es eine Lücke zwischen Selbsteinschätzung und tatsächlichem Verhalten.
-Das folgende System dient daher sowohl der Erfassung der Selbsteinschätzung innerhalb von Organisationen als auch der Präsentation interaktiv erfassbarer Daten, um einen Vergleich zwischen Selbsteinschätzung und tatsächlichem Verhalten zu ermöglichen.
-
+Organisationen sind ständig Angriffen ausgesetzt. Dabei suchen sich Angreifer stets das schwächste Glied. Deshalb ist es wichtig, nicht nur die IT-Systeme, sondern auch die Menschen gegen Angriffe zu sichern und zu sensibilisieren. Bei Social-Engineering-Angriffen werden Menschen getäuscht, wodurch Angreifern unbewusst direkter Zugang zu IT-Systemen ermöglicht wird. Typische Beispiele sind modifizierte USB-Sticks mit verlockenden Inhalten („Gehaltsrunde 2027”) oder Phishing-Angriffe, bei denen Personen ungelesene Teams-Nachrichten per E-Mail erhalten, die dann eine erneute Authentifizierung fordern. Dabei ist die „Security Awareness” innerhalb von Organisationen nicht homogen. Daher ist es wichtig, die Security Awareness regelmäßig zu messen und Schulungen durchzuführen. Klassische Schulungsmaßnahmen bleiben oft abstrakt und fern des Alltags. Das folgende System dient daher dazu, die Selbsteinschätzung innerhalb einer Organisation zu erheben und sie interaktiv den erfassten Daten gegenüberzustellen. So kann auch gesonderter Schulungsbedarf in bestimmten Bereichen aufgedeckt werden.
 
 ## 0.2 Ziele
-Mithilfe des Umfragesystems können Organisationen eine Basislinie der Security Awareness innerhalb der Organisation erfassen.
-Dabei werden auch Basismaßnahmen, wie beispielsweise die Verwendung von Passwortmanagern, sowie Risikogruppen, wie die Wiederverwendung von Passwörtern, identifiziert.
-Die Umfrage soll mögliche Gefahren transparent, greifbar und interaktiv vermitteln und auf Basis der Antworten Empfehlungen aussprechen.
+Mithilfe des Umfragesystems können Organisationen eine Baseline der Security Awareness innerhalb der Organisation 
+erfassen. Dabei werden auch Basismaßnahmen, wie beispielsweise die Verwendung von Passwortmanagern, sowie Risikogruppen,
+wie die Wiederverwendung von Passwörtern, identifiziert. Die Umfrage soll mögliche Gefahren transparent, greifbar und 
+interaktiv vermitteln und auf Basis der Antworten Empfehlungen aussprechen.
 
 ### Abgrenzung
-Mitarbeiter mit niedriger Security-Awareness sollten nicht als bloßes Sicherheitsrisiko betrachtet werden (Blame-Kultur), sondern aktiv dazu befähigt werden, an der Verteidigung der Organisation mitzuwirken. Dazu sollten potenzielle Angriffsvektoren (wie z. B. geleakte Passwörter) transparent gemacht werden, anstatt konkrete Maßnahmen wie „regelmäßigen Passwortwechsel” vorzuschlagen.
+Mitarbeiter mit niedriger Security Awareness sollten nicht als bloßes Sicherheitsrisiko betrachtet werden 
+(Blame-Kultur), sondern aktiv dazu befähigt werden, an der Verteidigung der Organisation mitzuwirken. Dazu sollten 
+potenzielle Angriffsvektoren (wie z. B. geleakte Passwörter) transparent gemacht werden, anstatt konkrete Maßnahmen wie 
+"regelmäßigen Passwortwechsel" vorzuschlagen.
 
 ## 0.3 Konzept: Selbsteinschätzung, Konfrontation und Empfehlung
-Die Umfrage ist dreiteilig aufgebaut: Im ersten Teil geben die Teilnehmenden Auskunft über ihre Security Awareness, außerdem werden gängige Maßnahmen bzw. Risiken abgefragt. Im nächsten Schritt werden sie dann mit gesammelten Daten (z. B. geleakte Passwörter) konfrontiert. Dabei wird erfasst, ob den Teilnehmenden bekannt ist, dass diese Informationen existieren, und ob sie sich deswegen beunruhigt fühlen. Im Anschluss werden alle erfassten Daten kombiniert, um persönliche Empfehlungen zu präsentieren.
+Die Umfrage ist dreiteilig aufgebaut: Im ersten Teil geben die Teilnehmenden Auskunft über ihre Security Awareness, 
+außerdem werden gängige Maßnahmen bzw. Risiken abgefragt. Im nächsten Schritt werden sie dann mit gesammelten Daten 
+(z. B. geleakte Passwörter) konfrontiert. Dabei wird erfasst, ob den Teilnehmenden bekannt ist, dass diese Informationen
+ existieren, und ob sie sich deswegen beunruhigt fühlen. Im Anschluss werden alle erfassten Daten kombiniert, um 
+persönliche Empfehlungen zu präsentieren.
 
 ## 0.4 Benutzte Datenspuren
-Im Prozess der Umfrage werden abseits der eigentlichen Umfrage weitere Daten erfasst, um sie dem Teilnehmer konfrontativ zu präsentieren. Dabei werden die IP-Adresse, der Fingerabdruck des Browsers, die HTTP-Verbindungsdetails des E-Mail-Clients sowie nach Einwilligung optional auch bekannte Datenlecks unter der E-Mail-Adresse gespeichert. Die HTTP-Verbindungsdetails des E-Mail-Clients hängen dabei stark vom benutzten Provider ab (Siehe [Bekannte Einschränkungen](#114-bekannte-einschränkungen)).
+Im Prozess der Umfrage werden abseits der eigentlichen Umfrage weitere Daten erfasst, um sie dem Teilnehmer konfrontativ
+zu präsentieren. Dabei werden die IP-Adresse, der Fingerabdruck des Browsers, die HTTP-Verbindungsdetails des 
+E-Mail-Clients sowie nach Einwilligung optional auch bekannte Datenlecks unter der E-Mail-Adresse gespeichert. Die 
+HTTP-Verbindungsdetails des E-Mail-Clients hängen dabei stark vom benutzten Provider ab 
+(Siehe [Bekannte Einschränkungen](#114-bekannte-einschränkungen)).
 
-## 0.5 Erhobene Daten und Forschungsfragen
+## 0.5 Erhobene Daten
 
 | Erhobene Daten                                                                                                                                               | Grund                                                                                            |
 |--------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------|
-| **Verhalten**: VPN, Passwort-Manager, Zwei-Faktor, Passkeys, Updates, öffentliches WLAN, Werbeblocker, Passwort-Wiederverwendung, externe Inhalte blockieren | Baseline der Security Awareness, Identifikation von Risikogruppen, Grundlage für Empfehlungen    |
 | **Demografie und Selbsteinschätzung**: Altersgruppe, IT-Wissen (1–5), Security Awareness (1–5)                                                               | Gruppenvergleiche, Gegenüberstellung von Selbsteinschätzung und tatsächlichem Verhalten          |
+| **Verhalten**: VPN, Passwort-Manager, Zwei-Faktor, Passkeys, Updates, öffentliches WLAN, Werbeblocker, Passwort-Wiederverwendung, externe Inhalte blockieren | Baseline der Security Awareness, Identifikation von Risikogruppen, Grundlage für Empfehlungen    |
 | **Bekanntheit**: War bekannt, dass Datenlecks, IP-Informationen, Browser-Fingerabdruck und Tracking-Pixel existieren?                                        | Erfassung ob die Datenspuren bekannt waren                                                       |
 | **Beunruhigung** (1–5): Wie stark beunruhigt die jeweilige Demonstration?                                                                                    | Vergleich, welche Demonstration am meisten wirkt                                                 |
 | **Tracking-Ereignis**: Zeitpunkt, IP-Adresse und HTTP-Header beim Laden des Tracking-Pixels                                                                  | Objektives Verhalten als Gegenstück zur Selbstauskunft (z. B. blockiert der Mail-Client Bilder?) |
 | **Datenlecks**: Datenklassen der Lecks zur E-Mail-Adresse (nur bei Einwilligung)                                                                             | Demonstration und Einordnung des persönlichen Risikos                                            |
 | **IP-Informationen**: Ungefährer Standort und Provider                                                                                                       | Demonstration, was die IP-Adresse verrät                                                         |
+| **Browser Fingerprint**: Fingerprint des Browsers                                                                                                            | Demonstration, wie auch ohne Cookies eine eindeutige Identifikation eines Browsers funktioniert  |
 
 ## 0.7 Ergebnis für die Teilnehmenden
 
 Aufgrund der bereits erfolgten Antworten wird dem Teilnehmenden persönliche Empfehlungen zur Erhöhung des allgemeinen
-Sicherheitslevel gegeben. Die Empfehlungen werden nach Dringlichkeit sortiert (höchste zuerst):
+Sicherheitslevel gegeben. Die Empfehlungen werden nach Dringlichkeit sortiert:
 
 | Empfehlung                                    | Dringlichkeit | Vorbedingung (alle Punkte müssen zutreffen)                                                                                                       |
 |-----------------------------------------------|---------------|---------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -69,8 +77,6 @@ Sicherheitslevel gegeben. Die Empfehlungen werden nach Dringlichkeit sortiert (h
 | Externe Inhalte im E-Mail-Client deaktivieren | niedrig       | Der E-Mail-Client blockiert keine externen Inhalte                                                                                                |
 
 Treffen keine Vorbedingungen zu, erscheint der Hinweis, dass keine speziellen Empfehlungen vorliegen.
-
-
 
 ---
 
@@ -96,7 +102,7 @@ Das Handbuch richtet sich an zwei Gruppen:
 │ nginx + Nuxt      │  (Reverse     │ Rust (axum, TLS) │     └────────────┘
 │ (statische Seiten)│   Proxy)      │                  │ ──► SMTP-Server
 └───────────────────┘               │                  │ ──► HaveIBeenPwned (API)
-                                    │                  │ ──► Cloudflare Turnstile
+                                    │                  │ ──► Cloudflare Turnstile (API)
                                     └──────────────────┘ ──► GeoIP-Datenbanken (lokal)
 ```
 
