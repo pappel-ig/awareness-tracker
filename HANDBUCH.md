@@ -2,6 +2,7 @@
 
 ## Inhaltsverzeichnis
 
+0. [Awareness Tracker](#0-awareness-tracker-system)
 1. [Über dieses Handbuch](#1-über-dieses-handbuch)
 2. [Systemüberblick](#2-systemüberblick)
 3. [Voraussetzungen](#3-voraussetzungen)
@@ -16,18 +17,86 @@
 
 ---
 
+## 0. Awareness Tracker System
+
+## 0.1 Ausgangslage und Motivation
+Organisationen sind ständig Angriffen ausgesetzt, dabei suchen sich Angreifer ständig das schwächste Glied. Dabei sind
+längst nicht nur IT-Systeme Angriffen ausgesetzt, denn auch Menschen lassen sich als Einfallstor in IT-Systeme ausnutzen.
+Bei sogennanten Social Engineering Angriffen werden Menschen getäuscht und ermöglichen Angreifern unbewusst direkten 
+Zugang zu IT-Systemen. Typische Beispiele sind modizierte USB-Sticks mit verlockenden Inhalten (z.B. "Gehaltsrunde 2027")
+oder auch Phishing Angriffe in denen Personen ungelesene Teams-Nachrichten per E-Mail versendet werden.
+
+Dabei ist die "Security Awareness" innerhalb von Organisation nicht homogen. Daher ist es wichtig sowohl regelmäßig die
+Security Awareness zu messen als auch zu schulen. Klassische Schulungsmaßnahmen bleiben relativ abstrakt und sind oft
+fern des Alltags. 
+
+Dabei unterschätzen Menschen oft welche digitalen Spuren Sie hinterlassen und manchmal ist auch eine Lücke zwischen
+Selbsteinschätzung und tatsächlichen Verhalten.
+
+Das folgende System dient daher sowohl der Erfassung der Selbsteinschätzung innerhalb von Organisationen sowie wird dem
+Nutzer auch interaktiv erfassbare Daten präsentiert um ein Vergleich zwischen der Selbsteinschätzung und dem tatsächlichen Verhalten gezeigt.
+
+
+## 0.2 Ziele
+Mithilfe des Umfragesystems können Organisation eine Baseline der Security Awareness innerhalb einer Organisation erfassen.
+Dabei werden auch Basismaßnahmen wie z.B. das verwenden von Passwortmanagern oder Risikogruppen identifiziert (z.B. Wiederverwendung von Passwörtern). 
+Die Umfrage soll mögliche Gefahren transparent, greifbar und interaktiv vermitteln und auf Basis der Antworten Empfehlungen aussprechen.
+
+### Abgrenzung
+High-Risk Mitarbeiter sollen nicht als bloßes Sicherheitsrisiko betrachtet werden (Blame Kultur), sondern aktiv dazu
+befähigt werden an der Verteidigung der Organisation mitzuwirken, indem potenzielle Angriffsvektoren (wie z.B. geleakte Passwörter) transparent gemacht werden, anstatt konkrete Maßnahmen wie "regelmäßigen Passwortwechsel" vorzuschlagen.
+
+## 0.3 Konzept: Selbsteinschätzung, Konfrontation und Empfehlung
+Die Umfrage ist 3-teilig aufgebaut: Im ersten Verlauf geben die Teilnehmenden zu ihrer Security Awareness sowie werden
+gängige Maßnahmen bzw. Risiken abgefragt. Im nachfolgenden Schritt erfolgt dann eine Konfrontation mit gesammelten Daten
+(z.B. geleakte Passwörter). Dabei wird erfasst ob bekannt ist das diese Information existiert und ob diese einen selber
+beunruhigen. Im Anschluss werden dann alle erfassten Daten kombiniert um persönliche Empfehlungen zu präsentieren.
+
+## 0.4 Benutzte Datenspuren
+Im Prozess der Umfrage werden abseits der Umfrage weitere Daten erfasst um diese konfrontativ dem Teilnehmer zu 
+präsentieren. Dabei wird die IP-Adresse, der Fingerabdruck des Browsers, HTTP-Verbindungsdetails des E-Mail Clients 
+sowie optional nach Einwilligung bekannte Datenlecks unter der E-Mail Adresse gespeichert. Die HTTP-Verbindungsdetails
+des E-Mail Clients sind dabei sehr abhängig vom benutzten Provider (Siehe [Bekannte Einschränkungen](#114-bekannte-einschränkungen)).
+
+## 0.5 Erhobene Daten und Forschungsfragen
+
+| Erhobene Daten                                                                                                                                               | Grund                                                                                            |
+|--------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------|
+| **Verhalten**: VPN, Passwort-Manager, Zwei-Faktor, Passkeys, Updates, öffentliches WLAN, Werbeblocker, Passwort-Wiederverwendung, externe Inhalte blockieren | Baseline der Security Awareness, Identifikation von Risikogruppen, Grundlage für Empfehlungen    |
+| **Demografie und Selbsteinschätzung**: Altersgruppe, IT-Wissen (1–5), Security Awareness (1–5)                                                               | Gruppenvergleiche, Gegenüberstellung von Selbsteinschätzung und tatsächlichem Verhalten          |
+| **Bekanntheit**: War bekannt, dass Datenlecks, IP-Informationen, Browser-Fingerabdruck und Tracking-Pixel existieren?                                        | Erfassung ob die Datenspuren bekannt waren                                                       |
+| **Beunruhigung** (1–5): Wie stark beunruhigt die jeweilige Demonstration?                                                                                    | Vergleich, welche Demonstration am meisten wirkt                                                 |
+| **Tracking-Ereignis**: Zeitpunkt, IP-Adresse und HTTP-Header beim Laden des Tracking-Pixels                                                                  | Objektives Verhalten als Gegenstück zur Selbstauskunft (z. B. blockiert der Mail-Client Bilder?) |
+| **Datenlecks**: Datenklassen der Lecks zur E-Mail-Adresse (nur bei Einwilligung)                                                                             | Demonstration und Einordnung des persönlichen Risikos                                            |
+| **IP-Informationen**: Ungefährer Standort und Provider                                                                                                       | Demonstration, was die IP-Adresse verrät                                                         |
+
+## 0.7 Ergebnis für die Teilnehmenden
+
+Aufgrund der bereits erfolgten Antworten wird dem Teilnehmenden persönliche Empfehlungen zur Erhöhung des allgemeinen
+Sicherheitslevel gegeben. Die Empfehlungen werden nach Dringlichkeit sortiert (höchste zuerst):
+
+| Empfehlung                                    | Dringlichkeit | Vorbedingung (alle Punkte müssen zutreffen)                                                                                                       |
+|-----------------------------------------------|---------------|---------------------------------------------------------------------------------------------------------------------------------------------------|
+| Passwörter ändern                             | extrem        | Passwörter werden wiederverwendet **und** werden nicht regelmäßig geändert **und** in den Datenlecks der E-Mail-Adresse sind Passwörter enthalten |
+| Passwort-Manager verwenden                    | niedrig       | Es wird kein Passwort-Manager verwendet                                                                                                           |
+| Zwei-Faktor-Authentifizierung verwenden       | niedrig       | Es wird keine Zwei-Faktor-Authentifizierung verwendet                                                                                             |
+| Passkeys ausprobieren                         | niedrig       | Es werden keine Passkeys verwendet                                                                                                                |
+| Vorsicht in öffentlichen Netzwerken!          | niedrig       | Öffentliches WLAN wird genutzt                                                                                                                    |
+| Updates regelmäßig durchführen                | niedrig       | Geräte werden nicht regelmäßig aktualisiert                                                                                                       |
+| Externe Inhalte im E-Mail-Client deaktivieren | niedrig       | Der E-Mail-Client blockiert keine externen Inhalte                                                                                                |
+
+Treffen keine Vorbedingungen zu, erscheint der Hinweis, dass keine speziellen Empfehlungen vorliegen.
+
+
+
+---
+
 ## 1. Über dieses Handbuch
-
-Das System *Awareness Tracker* ist ein Softwaresystem zur Erfassung und Selbstreflexion der Security Awareness. Teilnehmende
-wird im Laufe der Umfrage Informationen zu ihren E-Mail und Browser angezeigt. Auf Basis der Umfrage wird dem Teilnehmenden
-am Ende persönliche Empfehlungen präsentiert.
-
 Das Handbuch richtet sich an zwei Gruppen:
-
-| Gruppe                                       | Relevante Kapitel              |
-|----------------------------------------------|--------------------------------|
-| **Betreibende** (Setup, Betrieb, Auswertung) | 2 – 7, 9, 10                   |
-| **Teilnehmende**                             | 8 (und 10 für den Datenschutz) |
+| Gruppe                                       | Relevante Kapitel                 |
+|----------------------------------------------|-----------------------------------|
+| **Betreibende** (Setup, Betrieb, Auswertung) | 1 - 10                            |
+| **Teilnehmende**                             | 1, 8 (und 10 für den Datenschutz) |
 
 ---
 
@@ -64,11 +133,11 @@ Das Handbuch richtet sich an zwei Gruppen:
    löst die Turnstile-Prüfung. Optional wird die Leak-Prüfung mittels HIBP durchgeführt.
 2. Das Backend legt einen Eintrag an und erzeugt einen zufälligen **Token**. In der Datenbank liegt nur der
    SHA-256-Hash des Tokens.
-3. **Ohne Leak-Prüfung:** Die Einladungs-E-Mail wird sofort versendet.
-   **Mit Leak-Prüfung:** Ein Hintergrundprozess fragt zuerst HIBP ab (maximal eine Abfrage zur selben Zeit, mit
+3. **Ohne Leak-Prüfung:** Die Einladungs-E-Mail wird sofort versendet. **Mit Leak-Prüfung:** Ein Hintergrundprozess
+   fragt zuerst HIBP ab (maximal eine Abfrage zur selben Zeit, mit
    Wartezeit bei Rate-Limit). Im Anschluss wird die Einladungs-E-Mail versendet.
-4. Die E-Mail enthält den persönlichen Link `https://example.org/survey?token=<token>` und einen unsichtbaren Tracking-Pixel
-   (`https://example.org/api/mail/tracker?token=<token>`).
+4. Die E-Mail enthält den persönlichen Link `https://example.org/survey?token=<token>` und einen unsichtbaren
+   Tracking-Pixel (`https://example.org/api/mail/tracker?token=<token>`).
 5. Beim Öffnen der Mail lädt der Mail-Client (falls erlaubt) den Pixel. Das Backend speichert IP und Header.
 6. Beim Öffnen des Links prüft das Frontend den Token und zeigt die Umfrage an.
 7. Nach dem Absenden werden die Antworten gespeichert und der Token als "verbraucht" markiert.
@@ -76,23 +145,24 @@ Das Handbuch richtet sich an zwei Gruppen:
 
 ### 2.3 Zugangsschutz
 
-Der Zugang zur Umfrage erfolgt ausschließlich mithilfe des Tokens. Eine Oberfläche zum Zugriff der Umfragedaten existiert
-nicht. Der Zugriff zu den Umfragewerten erfolgt ausschließlich über SSH. Mehr dazu findest du im 
+Der Zugang zur Umfrage erfolgt ausschließlich mithilfe des Tokens. Eine Oberfläche zum Zugriff der Umfragedaten
+existiert
+nicht. Der Zugriff zu den Umfragewerten erfolgt ausschließlich über SSH. Mehr dazu findest du im
 [Kapitel 7.2](#72-umfragedaten-sammeln-und-datenbankabfragen)
 
 ---
 
-## 3. Voraussetzungen
+## 3. Voraussetzungen für den Betrieb
 
 ### 3.1 Server
 
 - Linux-Server
-  - Öffentliche IP-Adresse
-  - Offene Ports: 80/tcp & 443/tcp
-  - Zugriff auf `haveibeenpwned.com` und `challenges.cloudflare.com`
+    - Öffentliche IP-Adresse
+    - Offene Ports: 80/tcp & 443/tcp
+    - Zugriff auf `haveibeenpwned.com` und `challenges.cloudflare.com`
 - Domain
-  - A oder AAAA Eintrag auf Linux Server
-  - TLS-Zertifikat
+    - A oder AAAA Eintrag auf Linux Server
+    - TLS-Zertifikat
 
 ### 3.2 Externe Dienste und Zugangsdaten
 
@@ -106,7 +176,7 @@ nicht. Der Zugriff zu den Umfragewerten erfolgt ausschließlich über SSH. Mehr 
 ### 3.3 Entwicklungswerkzeuge (nur zum Selbstbauen)
 
 - Rust 1.90
-- Node.js 
+- Node.js
 - pnpm
 - Docker oder Podman für externe Abhängigkeiten
 
@@ -135,7 +205,7 @@ cd awareness-tracker
 
 ### 4.3 Lokale Entwicklungsumgebung
 
-Zum Starten des Systems wird zwangsweise eine PostgresSQL und ein Mail Server gebraucht. Um das System lokal zu 
+Zum Starten des Systems wird zwangsweise eine PostgresSQL und ein Mail Server gebraucht. Um das System lokal zu
 Entwicklungszwecken starten zu können, wird ein Compose File mitgeliefert, welche die externen Dienste startet.
 
 **1. Hilfsdienste starten**
@@ -159,9 +229,10 @@ cp .env.example .env
 ```
 
 Für die lokale Entwicklung sind die meisten Standardwerte bereits passend. Für die Bot-Protection mit Turnstile werden
-[Test Keys](https://developers.cloudflare.com/turnstile/troubleshooting/testing/) verwendet. Für die HIBP API gibt es 
-keinen Mock, so wird auch zum Testen ein gültiger HIBP API Schlüssel benötigt. Pass hierfür in der `.env` folgende 
+[Test Keys](https://developers.cloudflare.com/turnstile/troubleshooting/testing/) verwendet. Für die HIBP API gibt es
+keinen Mock, so wird auch zum Testen ein gültiger HIBP API Schlüssel benötigt. Pass hierfür in der `.env` folgende
 Punkte an:
+
 ```
 HIBP_API_KEY=...
 DEBUG=TRUE
@@ -170,14 +241,14 @@ DEBUG=TRUE
 > **Hinweis:** Mit `DEBUG` gesetzt akzeptiert das Backend ungültige SMTP-Zertifikate (nötig für Mailpit mit
 > selbstsigniertem Zertifikat). **Niemals in Produktion setzen.**
 
-> **Tipp:** Für Turnstile stellt [Cloudflare Test-Keys](https://developers.cloudflare.com/turnstile/troubleshooting/testing/) 
+> **Tipp:** Für Turnstile
+> stellt [Cloudflare Test-Keys](https://developers.cloudflare.com/turnstile/troubleshooting/testing/)
 > bereit, die immer "bestanden" liefern. Damit kannst du lokal entwickeln, ohne ein echtes Konto zu verwenden.
 
 **3. GeoIP-Dateien bereitstellen**
 
-
 Lege `GeoLite2-City.mmdb` und `GeoLite2-ASN.mmdb` in das Verzeichnis, aus dem du das Backend startest, oder setze
-`GEOIP_CITY_DB` und `GEOIP_ASN_DB` auf die Pfade. Aktuelle Datenbanken kannst du über das 
+`GEOIP_CITY_DB` und `GEOIP_ASN_DB` auf die Pfade. Aktuelle Datenbanken kannst du über das
 [Github Repo](https://github.com/P3TERX/GeoLite.mmdb/releases) beziehen.
 
 **4. Backend starten**
@@ -187,12 +258,12 @@ cd backend
 cargo run
 ```
 
-Das Backend lauscht standardmäßig auf `https://127.0.0.1:8080`. Ohne `TLS_CERT_PATH`/`TLS_KEY_PATH` erzeugt es beim 
+Das Backend lauscht standardmäßig auf `https://127.0.0.1:8080`. Ohne `TLS_CERT_PATH`/`TLS_KEY_PATH` erzeugt es beim
 Start ein selbstsigniertes Zertifikat für `localhost`.
 
 > **Wichtig:** Der Browser muss das selbstsignierte Zertifikat des Backends einmalig akzeptieren. Zum einmaligen Testen
 > kann man im Browser auf `https://127.0.0.1:8080` navigieren und das Zertifikat temporär erlauben. Ohne diesen Schritt
-> schlägt jeder Backend Aufruf fehl! Für eine permamentere Lösung kann man manuell ein TLS Zertifikat im Browser 
+> schlägt jeder Backend Aufruf fehl! Für eine permamentere Lösung kann man manuell ein TLS Zertifikat im Browser
 > importieren und per `TLS_CERT_PATH`/`TLS_KEY_PATH` konfigurieren.
 
 **5. Frontend starten**
@@ -203,25 +274,28 @@ pnpm install
 pnpm dev
 ```
 
-Das Frontend läuft unter http://localhost:3000. Alle versendeten Einladungen landen nun in mailpit (`https://localhost:8025/)
+Das Frontend läuft unter http://localhost:3000. Alle versendeten Einladungen landen nun in mailpit
+(`https://localhost:8025/)
 Die Datenbank läuft standardmäßig auf Port 5432, so kannst du dich mit jeden Postgres Client verbinden. In IntelliJ
-oder jeder anderen Jetbrains IDE kann man sich unkompliziert [mit der Datenbank verbinden](https://www.jetbrains.com/pages/idea/databases/)
+oder jeder anderen Jetbrains IDE kann man sich
+unkompliziert [mit der Datenbank verbinden](https://www.jetbrains.com/pages/idea/databases/)
 
 ### 4.4 Produktivbetrieb mit Docker
 
 Für den Betrieb gibt es zwei Container-Images, die per GitHub Actions gebaut und in die GitHub Container Registry
-(`ghcr.io/pappel-ig/awareness-tracker/backend` und `ghcr.io/pappel-ig/awareness-tracker/backend`) hochgeladen werden. 
+(`ghcr.io/pappel-ig/awareness-tracker/backend` und `ghcr.io/pappel-ig/awareness-tracker/backend`) hochgeladen werden.
 Die Builds laufen automatisch durch Github Actions als CD-Pipeline. Nachfolgend die Anleitung um den produktiven Einsatz
 zu konfigurieren:
 
 **1. Clone Das Reposotiry**
+
 ```bash
 git clone https://github.com/pappel-ig/awareness-tracker.git
 cd awareness-tracker
 ```
 
 **2. Konfiguration anlegen**
-Lege die Konfiguration für das System an. Zudem müssen die leeren Platzhalter befüllt werden. Bedeutung der 
+Lege die Konfiguration für das System an. Zudem müssen die leeren Platzhalter befüllt werden. Bedeutung der
 Konfigurationsparameter findest du im [Kapitel 5](#5-konfigurationsreferenz)
 
 ```bash
@@ -237,14 +311,14 @@ Desweiteren müssen im Root Verzeichnis des Repositories folgende Dateien angele
 | GeoLite2-ASN.mmdb  | Siehe [Externe Dienste und Zugangsdaten](#32-externe-dienste-und-zugangsdaten) |
 | GeoLite2-City.mmdb | Siehe [Externe Dienste und Zugangsdaten](#32-externe-dienste-und-zugangsdaten) |
 
-
-
 **3. Dienste starten**
+
 ```bash
 podman compose up -d -f compose.prod.yaml
 ```
 
 **4. Container Status überprüfen**
+
 ```bash
 podman ps
 ```
@@ -425,7 +499,8 @@ docker compose exec postgres psql -U <benutzer> <datenbank>
 | `registered_at` | Zeitpunkt der Anmeldung                                      |
 | `survey_sent`   | Umfrage wurde abgeschlossen                                  |
 
-**`tracks`** – ein Eintrag pro Zugriff über den Tracking-Pixel (`origin = 'mail'`). Der Wert `'browser'` ist im Backend vorgesehen (Endpunkt `/browser/tracker`), wird vom Frontend aktuell aber nicht genutzt.
+**`tracks`** – ein Eintrag pro Zugriff über den Tracking-Pixel (`origin = 'mail'`). Der Wert `'browser'` ist im Backend
+vorgesehen (Endpunkt `/browser/tracker`), wird vom Frontend aktuell aber nicht genutzt.
 
 | Spalte             | Bedeutung                                 |
 |--------------------|-------------------------------------------|
@@ -451,25 +526,26 @@ docker compose exec postgres psql -U <benutzer> <datenbank>
 **Überblick über den Fortschritt**
 
 ```sql
-SELECT
-  count(*)                                      AS angemeldet,
-  count(*) FILTER (WHERE invite_sent)           AS eingeladen,
-  count(*) FILTER (WHERE survey_sent)           AS abgeschlossen
+SELECT count(*) AS angemeldet,
+       count(*)    FILTER (WHERE invite_sent)           AS eingeladen, count(*) FILTER (WHERE survey_sent)           AS abgeschlossen
 FROM participants;
 ```
 
 **Eingeladen, aber noch nicht abgeschlossen**
 
 ```sql
-SELECT email, registered_at FROM participants
-WHERE invite_sent AND NOT survey_sent
+SELECT email, registered_at
+FROM participants
+WHERE invite_sent
+  AND NOT survey_sent
 ORDER BY registered_at;
 ```
 
 **Wartet noch auf Leak-Prüfung bzw. Einladung**
 
 ```sql
-SELECT email, registered_at FROM participants
+SELECT email, registered_at
+FROM participants
 WHERE NOT invite_sent
 ORDER BY registered_at;
 ```
@@ -477,26 +553,23 @@ ORDER BY registered_at;
 **Wie viele haben die Mail geöffnet (Tracking-Pixel geladen)?**
 
 ```sql
-SELECT count(DISTINCT participant) FROM tracks WHERE origin = 'mail';
+SELECT count(DISTINCT participant)
+FROM tracks
+WHERE origin = 'mail';
 ```
 
 **Alle Antworten als Tabelle (Beispiel)**
 
 ```sql
-SELECT
-  data->>'age'                   AS alter,
-  (data->>'itKnowledge')::int    AS it_wissen,
-  (data->>'securityAwareness')::int AS awareness,
-  (data->>'vpn')::bool           AS vpn,
-  (data->>'passwordManager')::bool AS passwort_manager,
-  (data->>'twoFactor')::bool     AS zwei_faktor
+SELECT data ->>'age' AS alter, (data ->>'itKnowledge'):: int AS it_wissen, (data ->>'securityAwareness'):: int AS awareness, (data ->>'vpn')::bool AS vpn, (data ->>'passwordManager')::bool AS passwort_manager, (data ->>'twoFactor')::bool AS zwei_faktor
 FROM surveys;
 ```
 
 **Export als CSV**
 
 ```sql
-\copy (SELECT id, data FROM surveys) TO 'surveys.csv' CSV HEADER
+\copy
+(SELECT id, data FROM surveys) TO 'surveys.csv' CSV HEADER
 ```
 
 ### 7.3 Einladung erneut senden
@@ -517,7 +590,9 @@ nicht möglich. Der Workaround:
 ### 7.4 Zurücksetzen einer abgeschlossenen Teilnahme
 
 ```sql
-UPDATE participants SET survey_sent = false WHERE email = 'person@example.org';
+UPDATE participants
+SET survey_sent = false
+WHERE email = 'person@example.org';
 ```
 
 Der Link der Person funktioniert danach wieder. Die bereits gespeicherte Antwort in `surveys` bleibt bestehen und
@@ -527,7 +602,7 @@ lässt sich nicht automatisch zuordnen (siehe 7.1).
 
 ## 8. Teilnahme an der Umfrage (Kurzanleitung)
 
-> **Wichtig:** Deine Umfragedaten bleiben bis zum Ende rein lokal gespeichert. Erst beim abschließenden "Absenden" 
+> **Wichtig:** Deine Umfragedaten bleiben bis zum Ende rein lokal gespeichert. Erst beim abschließenden "Absenden"
 > landen deine Daten auf den Server. Schließe daher die Umfrage nicht wenn du diese noch nicht abgesendet hast.
 
 ### 8.1 Anmelden
@@ -564,8 +639,8 @@ zwischen den Schritten. "Weiter" ist erst aktiv, wenn alle Fragen des Schritts b
 | 6. Fingerabdruck  | Zeigt deinen digitalen Browser-Fingerabdruck                                                                   |
 | 7. Tracking-Pixel | Zeigt, wann du die Einladungs-E-Mail geöffnet hast                                                             |
 
-In den Schritten 4 bis 7 wirst du zusätzlich gefragt, ob dir das bekannt war und wie sehr es dich beunruhigt
-(Skala 1 bis 5).
+In den Schritten 4 bis 7 wirst du zusätzlich gefragt, ob dir das bekannt war und wie sehr es dich beunruhigt (Skala 1
+bis 5).
 
 Auf **Absenden** im letzten Schritt werden deine Antworten gespeichert.
 
@@ -644,8 +719,12 @@ Zusätzlich werden an externe Dienste übermittelt:
 ### 10.3 Daten einer Person löschen
 
 ```sql
-DELETE FROM tracks       WHERE participant = (SELECT id FROM participants WHERE email = 'person@example.org');
-DELETE FROM participants WHERE email = 'person@example.org';
+DELETE
+FROM tracks
+WHERE participant = (SELECT id FROM participants WHERE email = 'person@example.org');
+DELETE
+FROM participants
+WHERE email = 'person@example.org';
 ```
 
 Die Antwort der Person in `surveys` lässt sich nicht automatisch zuordnen (siehe 7.1) und bleibt bestehen.
@@ -707,8 +786,10 @@ Alle Pfade liegen hinter `/api/`. Geschützte Endpunkte erwarten den Parameter `
 
 - Es gibt keine Admin-Oberfläche. Verwaltung und Auswertung erfolgen per SQL.
 - Eine einmal versendete Einladung kann nicht erneut zugestellt werden (siehe 7.3).
-- Die Auswertungsseite (`/end`) wird im Browser berechnet und ist später nicht mehr abrufbar. Sie ist selbst nicht token-geschützt, zeigt aber nur Inhalte aus dem Browser-Speicher.
+- Die Auswertungsseite (`/end`) wird im Browser berechnet und ist später nicht mehr abrufbar. Sie ist selbst nicht
+  token-geschützt, zeigt aber nur Inhalte aus dem Browser-Speicher.
 - Der Endpunkt `/browser/tracker` ist im Backend implementiert, wird vom Frontend aber nicht aufgerufen.
 - Das Backend benötigt immer einen HIBP-Key und Turnstile-Secret, auch wenn die Funktionen nicht genutzt werden.
 - Antworten sind nicht mit Teilnehmenden verknüpft, daher keine Auswertung "pro Person" und kein Nachvollziehen
   einzelner Antworten.
+- Abhängig vom E-Mail Provider und E-Mail Client sind die Verbindungsdetails des Tracking-Pixels nicht zuverlässig. So benutzen viele Anbieter eine Proxy um die Daten zu laden oder blockieren deren Inhalt sofort. 
