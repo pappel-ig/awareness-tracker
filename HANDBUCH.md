@@ -20,43 +20,26 @@
 ## 0. Awareness Tracker System
 
 ## 0.1 Ausgangslage und Motivation
-Organisationen sind ständig Angriffen ausgesetzt, dabei suchen sich Angreifer ständig das schwächste Glied. Dabei sind
-längst nicht nur IT-Systeme Angriffen ausgesetzt, denn auch Menschen lassen sich als Einfallstor in IT-Systeme ausnutzen.
-Bei sogennanten Social Engineering Angriffen werden Menschen getäuscht und ermöglichen Angreifern unbewusst direkten 
-Zugang zu IT-Systemen. Typische Beispiele sind modizierte USB-Sticks mit verlockenden Inhalten (z.B. "Gehaltsrunde 2027")
-oder auch Phishing Angriffe in denen Personen ungelesene Teams-Nachrichten per E-Mail versendet werden.
-
-Dabei ist die "Security Awareness" innerhalb von Organisation nicht homogen. Daher ist es wichtig sowohl regelmäßig die
-Security Awareness zu messen als auch zu schulen. Klassische Schulungsmaßnahmen bleiben relativ abstrakt und sind oft
-fern des Alltags. 
-
-Dabei unterschätzen Menschen oft welche digitalen Spuren Sie hinterlassen und manchmal ist auch eine Lücke zwischen
-Selbsteinschätzung und tatsächlichen Verhalten.
-
-Das folgende System dient daher sowohl der Erfassung der Selbsteinschätzung innerhalb von Organisationen sowie wird dem
-Nutzer auch interaktiv erfassbare Daten präsentiert um ein Vergleich zwischen der Selbsteinschätzung und dem tatsächlichen Verhalten gezeigt.
+Organisationen sind ständig Angriffen ausgesetzt. Dabei suchen sich Angreifer stets das schwächste Glied. Dabei sind längst nicht nur IT-Systeme betroffen, denn auch Menschen können als Einfallstor ausgenutzt werden.
+Bei sogenannten Social-Engineering-Angriffen werden Menschen getäuscht und ermöglichen Angreifern so unbewusst direkten Zugang zu IT-Systemen. Typische Beispiele sind modifizierte USB-Sticks mit verlockenden Inhalten („Gehaltsrunde 2027”) oder Phishing-Angriffe, bei denen Personen ungelesene Teams-Nachrichten per E-Mail erhalten.
+Dabei ist die „Security Awareness” innerhalb von Organisationen nicht homogen. Daher ist es wichtig, die Security Awareness regelmäßig zu messen und zu schulen. Klassische Schulungsmaßnahmen bleiben oft abstrakt und fern des Alltags.
+Dabei unterschätzen Menschen oft, welche digitalen Spuren sie hinterlassen, und manchmal gibt es eine Lücke zwischen Selbsteinschätzung und tatsächlichem Verhalten.
+Das folgende System dient daher sowohl der Erfassung der Selbsteinschätzung innerhalb von Organisationen als auch der Präsentation interaktiv erfassbarer Daten, um einen Vergleich zwischen Selbsteinschätzung und tatsächlichem Verhalten zu ermöglichen.
 
 
 ## 0.2 Ziele
-Mithilfe des Umfragesystems können Organisation eine Baseline der Security Awareness innerhalb einer Organisation erfassen.
-Dabei werden auch Basismaßnahmen wie z.B. das verwenden von Passwortmanagern oder Risikogruppen identifiziert (z.B. Wiederverwendung von Passwörtern). 
+Mithilfe des Umfragesystems können Organisationen eine Basislinie der Security Awareness innerhalb der Organisation erfassen.
+Dabei werden auch Basismaßnahmen, wie beispielsweise die Verwendung von Passwortmanagern, sowie Risikogruppen, wie die Wiederverwendung von Passwörtern, identifiziert.
 Die Umfrage soll mögliche Gefahren transparent, greifbar und interaktiv vermitteln und auf Basis der Antworten Empfehlungen aussprechen.
 
 ### Abgrenzung
-High-Risk Mitarbeiter sollen nicht als bloßes Sicherheitsrisiko betrachtet werden (Blame Kultur), sondern aktiv dazu
-befähigt werden an der Verteidigung der Organisation mitzuwirken, indem potenzielle Angriffsvektoren (wie z.B. geleakte Passwörter) transparent gemacht werden, anstatt konkrete Maßnahmen wie "regelmäßigen Passwortwechsel" vorzuschlagen.
+Mitarbeiter mit niedriger Security-Awareness sollten nicht als bloßes Sicherheitsrisiko betrachtet werden (Blame-Kultur), sondern aktiv dazu befähigt werden, an der Verteidigung der Organisation mitzuwirken. Dazu sollten potenzielle Angriffsvektoren (wie z. B. geleakte Passwörter) transparent gemacht werden, anstatt konkrete Maßnahmen wie „regelmäßigen Passwortwechsel” vorzuschlagen.
 
 ## 0.3 Konzept: Selbsteinschätzung, Konfrontation und Empfehlung
-Die Umfrage ist 3-teilig aufgebaut: Im ersten Verlauf geben die Teilnehmenden zu ihrer Security Awareness sowie werden
-gängige Maßnahmen bzw. Risiken abgefragt. Im nachfolgenden Schritt erfolgt dann eine Konfrontation mit gesammelten Daten
-(z.B. geleakte Passwörter). Dabei wird erfasst ob bekannt ist das diese Information existiert und ob diese einen selber
-beunruhigen. Im Anschluss werden dann alle erfassten Daten kombiniert um persönliche Empfehlungen zu präsentieren.
+Die Umfrage ist dreiteilig aufgebaut: Im ersten Teil geben die Teilnehmenden Auskunft über ihre Security Awareness, außerdem werden gängige Maßnahmen bzw. Risiken abgefragt. Im nächsten Schritt werden sie dann mit gesammelten Daten (z. B. geleakte Passwörter) konfrontiert. Dabei wird erfasst, ob den Teilnehmenden bekannt ist, dass diese Informationen existieren, und ob sie sich deswegen beunruhigt fühlen. Im Anschluss werden alle erfassten Daten kombiniert, um persönliche Empfehlungen zu präsentieren.
 
 ## 0.4 Benutzte Datenspuren
-Im Prozess der Umfrage werden abseits der Umfrage weitere Daten erfasst um diese konfrontativ dem Teilnehmer zu 
-präsentieren. Dabei wird die IP-Adresse, der Fingerabdruck des Browsers, HTTP-Verbindungsdetails des E-Mail Clients 
-sowie optional nach Einwilligung bekannte Datenlecks unter der E-Mail Adresse gespeichert. Die HTTP-Verbindungsdetails
-des E-Mail Clients sind dabei sehr abhängig vom benutzten Provider (Siehe [Bekannte Einschränkungen](#114-bekannte-einschränkungen)).
+Im Prozess der Umfrage werden abseits der eigentlichen Umfrage weitere Daten erfasst, um sie dem Teilnehmer konfrontativ zu präsentieren. Dabei werden die IP-Adresse, der Fingerabdruck des Browsers, die HTTP-Verbindungsdetails des E-Mail-Clients sowie nach Einwilligung optional auch bekannte Datenlecks unter der E-Mail-Adresse gespeichert. Die HTTP-Verbindungsdetails des E-Mail-Clients hängen dabei stark vom benutzten Provider ab (Siehe [Bekannte Einschränkungen](#114-bekannte-einschränkungen)).
 
 ## 0.5 Erhobene Daten und Forschungsfragen
 
