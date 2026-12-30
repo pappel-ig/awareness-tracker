@@ -68,7 +68,7 @@ pub enum AgeGroup {
     From18To25,
     #[serde(rename = "26-45")]
     From26To45,
-    #[serde(rename = "46- 55")]
+    #[serde(rename = "46-55")]
     From46To55,
     #[serde(rename = "55+")]
     Over55,
