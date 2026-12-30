@@ -1,105 +1,82 @@
 \begin{block}{Aufbau der Umfrage: Selbsteinschätzung}
 
-    \begin{center}
-        \begin{tikzpicture}[
-            phase/.style={draw=maroon, line width=1.5pt, rounded corners=4pt,
-                align=center, text width=0.27\linewidth, minimum height=7.5cm}]
-            \node[phase] (a) at (0,0) {\textbf{1. Selbsteinschätzung}\\[1ex]
-                \fcolorbox{maroon}{white}{\parbox{0.85\linewidth}{\centering Verhalten}}\\[0.8ex]
-                \fcolorbox{maroon}{white}{\parbox{0.85\linewidth}{\centering Selbstbild}}};
-            \node[phase, fill=maroon, text=white] (b) at (0.345\linewidth,0)
-                {\textbf{2. Konfrontation}\\[1ex] mit den eigenen Daten};
-            \node[phase] (c) at (0.69\linewidth,0)
-                {\textbf{3. Empfehlung}\\[1ex] persönliche Tipps zum Schutz};
-            \draw[->, line width=2pt, maroon] (a) -- (b);
-            \draw[->, line width=2pt, maroon] (b) -- (c);
-        \end{tikzpicture}
-    \end{center}
+    In der Selbsteinschätzung wird eine Baseline des Teilnehmenden ermittelt. Dabei wird die Demografie, Aussagen zum
+    Sicherheitsverhalten sowie eine subjektive Einschätzung des IT-Wissens und der Security Awareness abgefragt. So
+    lässt sich das Selbstbild mit konkreten Konfrontationen abgleichen (z.B. über Korrelationen). Mithilfe der
+    Demografie lassen sich so Risikogruppen identifizieren die gezielt weiteren Verbesserungsbedarf erfordern.
 
-    \vspace{1ex}
-    \textbf{Die Konfrontation im Detail:}
     \begin{table}
         \centering
-        \renewcommand{\arraystretch}{1.4}
-        \begin{tabular}{lll}
+        \renewcommand{\arraystretch}{1.3}
+        \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lp{0.58\linewidth}l@{}}
             \toprule
-            \textbf{Thema} & \textbf{Quelle} & \textbf{Angezeigt wird} \\
+            \textbf{Bereich} & \textbf{Erhoben wird} & \textbf{Antwort} \\
             \midrule
-            Datenlecks     & HaveIBeenPwned     & Leaks, betroffene Daten \\
-            IP-Adresse     & Webserver-Anfrage  & Standort, Anbieter \\
-            Fingerprint    & FingerprintJS      & ID, Merkmale \\
-            Tracking-Pixel & Bild in der E-Mail & Öffnungszeit, IP, Gerät \\
+            Demografie & Altersgruppe                      & Auswahl \\
+            Selbstbild & IT-Wissen, Security Awareness     & 1 bis 5 \\
+            Verhalten  & \raggedright Passwort-Manager, Wiederverwendung und regelmäßiger
+                         Wechsel von Passwörtern, Passkeys, Zwei-Faktor, Updates,
+                         öffentliches WLAN, VPN, Werbe-/Tracking-Blocker
+                       & Ja/Nein \\
             \bottomrule
-        \end{tabular}
-    \end{table}
+        \end{tabular*}
 
-    \vspace{1ex}
-    \begin{center}
-        Nach jedem Thema:
-        \textbf{„Wusstest du das?“} $\cdot$ \textbf{„Wie beunruhigend ist das?“}
-    \end{center}
+        \caption{Erhobene Daten im ersten Teil der Umfrage (Selbsteinschätzung)}
+        \label{tab:data_selbsteinschaetzung}
+    \end{table}
 
 \end{block}
 
 \begin{block}{Aufbau der Umfrage: Konfrontation}
 
-    Et rutrum ex euismod vel. Pellentesque ultricies, velit in fermentum
-    vestibulum, lectus nisi pretium nibh, sit amet aliquam lectus augue vel
-    velit. Suspendisse rhoncus massa porttitor augue feugiat molestie. Sed
-    molestie ut orci nec malesuada. Sed ultricies feugiat est fringilla
-    posuere.
+    Im Verlauf der Umfrage wird der Teilnehmende mit Daten konfrontiert die im Verlauf der Umfrage
+    erhoben wurde.
 
-    \begin{figure}
+    \begin{table}
         \centering
-        \begin{tikzpicture}
-            \begin{axis}[
-                scale only axis,
-                no markers,
-                domain=0:2*pi,
-                samples=100,
-                axis lines=center,
-                axis line style={-},
-                ticks=none]
-                \addplot[red] {sin(deg(x))};
-                \addplot[blue] {cos(deg(x))};
-            \end{axis}
-        \end{tikzpicture}
-        \caption{Another figure caption.}
-    \end{figure}
+        \renewcommand{\arraystretch}{1.3}
+        \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lp{0.58\linewidth}l@{}}
+            \toprule
+            \textbf{Bereich} & \textbf{Beschreibung}\\
+            \midrule
+            \textbf{Passwort Leaks} & Mithilfe der angegebenen E-Mail Adresse und nach Zustimmung wird über den Service \textit{HaveIbeenPwned} bekannte Password und Datenlecks präsentiert.  \\
+            \textbf{IP-Adress Informationen} & Mithilfe einer lokalen Datenbank werden ISP-Anbieter und ungefährer Standort angezeigt. \\
+            \textbf{Browser Fingerprint} & Mithilfe von \textit{fingerprint.js} wird dem Nutzer dargestellt, dass auch ohne Cookies ein Browser eindeutig identifiziert werden kann. \\
+            \textbf{Pixel Tracker} & Beim Klicken der E-Mail wird ein unsichtbares Pixel-Bild geladen, sofern der E-Mail Client das unterstützt. So können auch Informationen zum E-Mail Client, Zeitpunkt des Öffnen oder auch IP-Informationen gewonnen werden. \\
+            \bottomrule
+        \end{tabular*}
+
+        \caption{Erhobene Daten im zweiten Teil der Umfrage (Konfrontation)}
+        \label{tab:data_konfrontation}
+    \end{table}
+
+    Zu jedem Thema wird gefragt, ob dies bekannt war (Ja/Nein) und wie
+    stark es beunruhigt (1 bis 5).
 
 \end{block}
 
 \begin{block}{Aufbau der Umfrage: Empfehlung}
 
-    Nulla eget sem quam. Ut aliquam volutpat nisi vestibulum convallis. Nunc a
-    lectus et eros facilisis hendrerit eu non urna. Interdum et malesuada fames
-    ac ante \textit{ipsum primis} in faucibus. Etiam sit amet velit eget sem
-    euismod tristique. Praesent enim erat, porta vel mattis sed, pharetra sed
-    ipsum. Morbi commodo condimentum massa, \textit{tempus venenatis} massa
-    hendrerit quis. Maecenas sed porta est. Praesent mollis interdum lectus,
-    sit amet sollicitudin risus tincidunt non.
+    Aus den Antworten und den ermittelten Daten werden Empfehlungen
+    abgeleitet und nach Dringlichkeit sortiert.
 
-    Etiam sit amet tempus lorem, aliquet condimentum velit. Donec et nibh
-    consequat, sagittis ex eget, dictum orci. Etiam quis semper ante. Ut eu
-    mauris purus. Proin nec consectetur ligula. Mauris pretium molestie
-    ullamcorper. Integer nisi neque, aliquet et odio non, sagittis porta justo.
-
-    \begin{itemize}
-        \item \textbf{Sed consequat} id ante vel efficitur. Praesent congue massa
-        sed est scelerisque, elementum mollis augue iaculis.
-        \begin{itemize}
-            \item In sed est finibus, vulputate
-            nunc gravida, pulvinar lorem. In maximus nunc dolor, sed auctor eros
-            porttitor quis.
-            \item Fusce ornare dignissim nisi. Nam sit amet risus vel lacus
-            tempor tincidunt eu a arcu.
-            \item Donec rhoncus vestibulum erat, quis aliquam leo
-            gravida egestas.
-        \end{itemize}
-        \item \textbf{Sed luctus, elit sit amet} dictum maximus, diam dolor
-        faucibus purus, sed lobortis justo erat id turpis.
-        \item \textbf{Pellentesque facilisis dolor in leo} bibendum congue.
-        Maecenas congue finibus justo, vitae eleifend urna facilisis at.
-    \end{itemize}
+    \begin{center}
+        \renewcommand{\arraystretch}{1.3}
+        \begin{tabular}{@{}ll@{}}
+            \toprule
+            \textbf{Bedingung} & \textbf{Empfehlung} \\
+            \midrule
+            Passwort im Leak, wiederverwendet, nicht regelmäßig geändert
+                                      & \textbf{Passwörter ändern (dringend)} \\
+            \midrule
+            Kein Passwort-Manager     & Passwort-Manager verwenden \\
+            Keine Zwei-Faktor-Anmeldung & Zwei-Faktor aktivieren \\
+            Keine Passkeys            & Passkeys ausprobieren \\
+            Keine zeitnahen Updates   & Regelmäßig aktualisieren \\
+            Öffentliches WLAN         & Vorsicht, ggf.\ VPN nutzen \\
+            Tracking-Pixel geladen    & Externe Inhalte deaktivieren \\
+            \bottomrule
+        \end{tabular}
+    \end{center}
 
 \end{block}

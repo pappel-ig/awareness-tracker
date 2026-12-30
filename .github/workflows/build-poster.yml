@@ -1,0 +1,31 @@
+name: Build Poster
+
+on:
+  push:
+    branches: [ "main" ]
+    paths:
+      - 'poster/**'
+      - '.github/workflows/build-poster.yml'
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Compile poster
+        uses: xu-cheng/latex-action@v3
+        with:
+          working_directory: poster
+          root_file: main.tex
+          latexmk_use_lualatex: true
+
+      - name: Create release with poster
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp poster/main.pdf poster.pdf
+          gh release view poster-latest >/dev/null 2>&1 || gh release create poster-latest --title "Poster" --notes "Aktueller Stand des wissenschaftlichen Posters."
+          gh release upload poster-latest poster.pdf --clobber
