@@ -30,12 +30,15 @@
 \begin{block}{Aufbau der Umfrage: Konfrontation}
 
     Im Verlauf der Umfrage wird der Teilnehmende mit Daten konfrontiert die im Verlauf der Umfrage
-    erhoben wurde.
+    erhoben wurde. Im Beispiel wird der Fingerabdruck des Browsers berechnet und dann dem Teilnehmden gezeigt das
+    Browser auch alleinig mit Browser Merkmalen eindeutig identifiziert werden können. So wird das Bewusstsein durch
+    eine konkret wahrnehmbare Verwundbarkeit erhöht. Teil der Konfrontation ist in jeden der vier Punkte auch, ob es
+    bekannt war das die Informationen erhoben werden können und wie stark diese einen beunruhigt.
 
     \begin{table}
         \centering
         \renewcommand{\arraystretch}{1.3}
-        \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lp{0.58\linewidth}l@{}}
+        \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lp{0.7\linewidth}l@{}}
             \toprule
             \textbf{Bereich} & \textbf{Beschreibung}\\
             \midrule
@@ -50,33 +53,13 @@
         \label{tab:data_konfrontation}
     \end{table}
 
-    Zu jedem Thema wird gefragt, ob dies bekannt war (Ja/Nein) und wie
-    stark es beunruhigt (1 bis 5).
-
 \end{block}
 
 \begin{block}{Aufbau der Umfrage: Empfehlung}
 
-    Aus den Antworten und den ermittelten Daten werden Empfehlungen
-    abgeleitet und nach Dringlichkeit sortiert.
-
-    \begin{center}
-        \renewcommand{\arraystretch}{1.3}
-        \begin{tabular}{@{}ll@{}}
-            \toprule
-            \textbf{Bedingung} & \textbf{Empfehlung} \\
-            \midrule
-            Passwort im Leak, wiederverwendet, nicht regelmäßig geändert
-                                      & \textbf{Passwörter ändern (dringend)} \\
-            \midrule
-            Kein Passwort-Manager     & Passwort-Manager verwenden \\
-            Keine Zwei-Faktor-Anmeldung & Zwei-Faktor aktivieren \\
-            Keine Passkeys            & Passkeys ausprobieren \\
-            Keine zeitnahen Updates   & Regelmäßig aktualisieren \\
-            Öffentliches WLAN         & Vorsicht, ggf.\ VPN nutzen \\
-            Tracking-Pixel geladen    & Externe Inhalte deaktivieren \\
-            \bottomrule
-        \end{tabular}
-    \end{center}
+    Auf Basis der Antworten der Umfrage werden persönliche Empfehlungen abgeleitet. Durch Beantwortung der binären
+    Aussagen zum Sicherheitsverhalten können dann in Kombination wichtige Empfehlungen mit Dringlichkeit gegeben werden.
+    Wenn Passwörter unter der E-Mail Adresse als Leak vorhanden sind, diese wiederverwendet werden oder nicht
+    regelmäßig geändert werden, dann wird im Beispiel eine dringende Empfehlung ausgesprochen die Passwörter zu wechseln.
 
 \end{block}
