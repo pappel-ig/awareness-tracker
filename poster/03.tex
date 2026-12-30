@@ -1,49 +1,40 @@
-\begin{exampleblock}{A highlighted block containing some math}
+\begin{block}{Pilotdurchführung des Awareness Tracker}
 
-    A different kind of highlighted block.
+    Der Awareness Tracker wurde als Pilotauswertung im persönlichen Umfeld des Authors durchgeführt. Dabei haben 42
+    Personen die Umfrage ausgefüllt. Die Stichprobe mit n=42 ist relativ klein und daher nicht repräsentativ, alle
+    Ergebnisse hieraus müssen daher mit einer gewissen Skepsis betrachtet werden.
 
-    \includegraphics{logos/correlations}
-
-    Interdum et malesuada fames $\{1, 4, 9, \ldots\}$ ac ante ipsum primis in
-    faucibus. Cras eleifend dolor eu nulla suscipit suscipit. Sed lobortis non
-    felis id vulputate.
-
-    \heading{A heading inside a block}
-
-    Praesent consectetur mi $x^2 + y^2$ metus, nec vestibulum justo viverra
-    nec. Proin eget nulla pretium, egestas magna aliquam, mollis neque. Vivamus
-    dictum $\mathbf{u}^\intercal\mathbf{v}$ sagittis odio, vel porta erat
-    congue sed. Maecenas ut dolor quis arcu auctor porttitor.
-
-    \heading{Another heading inside a block}
-
-    Sed augue erat, scelerisque a purus ultricies, placerat porttitor neque.
-    Donec $P(y \mid x)$ fermentum consectetur $\nabla_x P(y \mid x)$ sapien
-    sagittis egestas. Duis eget leo euismod nunc viverra imperdiet nec id
-    justo.
-
-\end{exampleblock}
-
-\begin{block}{Nullam vel erat at velit convallis laoreet}
-
-    Class aptent taciti sociosqu ad litora torquent per conubia nostra, per
-    inceptos himenaeos. Phasellus libero enim, gravida sed erat sit amet,
-    scelerisque congue diam. Fusce dapibus dui ut augue pulvinar iaculis.
-
-    \begin{table}
+    \begin{figure}
         \centering
-        \begin{tabular}{l r r c}
-            \toprule
-            \textbf{First column} & \textbf{Second column} & \textbf{Third column} & \textbf{Fourth} \\
-            \midrule
-            Foo & 13.37 & 384,394 & $\alpha$ \\
-            Bar & 2.17 & 1,392 & $\beta$ \\
-            Baz & 3.14 & 83,742 & $\delta$ \\
-            Qux & 7.59 & 974 & $\gamma$ \\
-            \bottomrule
-        \end{tabular}
-        \caption{A table caption.}
-    \end{table}
+        \includegraphics[width=\linewidth]{logos/selbstbild.pdf}
+        \caption{Maßnahmen: VPN, Tracking-Blocker, 2FA, Passkeys, Passwort-Manager, Updates, einmalige Passwörter}
+        \label{fig:selbstbild}
+    \end{figure}
+
+    \begin{figure}
+        \centering
+        \includegraphics[width=\linewidth]{logos/bekanntheit.pdf}
+        \caption{Bekanntheit und starke Beunruhigung je Datenspur}
+        \label{fig:bekanntheit}
+    \end{figure}
+
+\end{block}
+
+\begin{block}{Ergebnis: Gemessene Datenspuren}
+
+    Der Tracking-Pixel wurde bei 37 von 42 Personen geladen, doch nur 17 kannten die Technik. Von
+    15 Personen mit geleakten Passwörtern erhielten 5 die dringende Empfehlung, sie zu ändern.
+
+    \begin{figure}
+        \centering
+        \includegraphics[width=\linewidth]{logos/datenspuren.pdf}
+        \caption{Abrufe des Tracking-Pixels und Treffer bei \textit{HaveIBeenPwned}}
+        \label{fig:datenspuren}
+    \end{figure}
+
+\end{block}
+
+\begin{block}{Ausblick}
 
 \end{block}
 

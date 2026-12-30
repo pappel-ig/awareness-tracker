@@ -8,3 +8,5 @@ certs
 /analytics/surveys.csv
 /analytics/surveys.ipynb
 out
+/analytics/demografie.ipynb
+/analytics/ergebnisse.ipynb
