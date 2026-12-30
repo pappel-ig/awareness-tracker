@@ -256,7 +256,7 @@
   \else\fi
 }
 
-\newenvironment{subblock}[2][\linewidth]{
+\newenvironment{subblock}[2][\linewidth]{%
   \begin{minipage}[t]{#1}
     \vspace{0pt}
     \begin{beamercolorbox}[wd=\linewidth,colsep*=0ex]{block alerted body}
@@ -266,9 +266,9 @@
       \begin{minipage}{\dimexpr\linewidth-2.4ex\relax}
         \RaggedRight
         {\usebeamerfont{heading}\usebeamercolor[fg]{block title}#2}\par\vspace{0.5ex}
-}{
+}{%
       \end{minipage}
       \par\vskip1.2ex
     \end{beamercolorbox}
-  \end{minipage}
+  \end{minipage}%
 }

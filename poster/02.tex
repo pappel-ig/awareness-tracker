@@ -1,27 +1,47 @@
-\begin{block}{A block containing an enumerated list}
+\begin{block}{Aufbau der Umfrage: Selbsteinschätzung}
 
-    Vivamus congue volutpat elit non semper. Praesent molestie nec erat ac
-    interdum. In quis suscipit erat. \textbf{Phasellus mauris felis, molestie
-    ac pharetra quis}, tempus nec ante. Donec finibus ante vel purus mollis
-    fermentum. Sed felis mi, pharetra eget nibh a, feugiat eleifend dolor. Nam
-    mollis condimentum purus quis sodales. Nullam eu felis eu nulla eleifend
-    bibendum nec eu lorem. Vivamus felis velit, volutpat ut facilisis ac,
-    commodo in metus.
+    \begin{center}
+        \begin{tikzpicture}[
+            phase/.style={draw=maroon, line width=1.5pt, rounded corners=4pt,
+                align=center, text width=0.27\linewidth, minimum height=7.5cm}]
+            \node[phase] (a) at (0,0) {\textbf{1. Selbsteinschätzung}\\[1ex]
+                \fcolorbox{maroon}{white}{\parbox{0.85\linewidth}{\centering Verhalten}}\\[0.8ex]
+                \fcolorbox{maroon}{white}{\parbox{0.85\linewidth}{\centering Selbstbild}}};
+            \node[phase, fill=maroon, text=white] (b) at (0.345\linewidth,0)
+                {\textbf{2. Konfrontation}\\[1ex] mit den eigenen Daten};
+            \node[phase] (c) at (0.69\linewidth,0)
+                {\textbf{3. Empfehlung}\\[1ex] persönliche Tipps zum Schutz};
+            \draw[->, line width=2pt, maroon] (a) -- (b);
+            \draw[->, line width=2pt, maroon] (b) -- (c);
+        \end{tikzpicture}
+    \end{center}
 
-    \begin{enumerate}
-        \item \textbf{Morbi mauris purus}, egestas at vehicula et, convallis
-        accumsan orci. Orci varius natoque penatibus et magnis dis parturient
-        montes, nascetur ridiculus mus.
-        \item \textbf{Cras vehicula blandit urna ut maximus}. Aliquam blandit nec
-        massa ac sollicitudin. Curabitur cursus, metus nec imperdiet bibendum,
-        velit lectus faucibus dolor, quis gravida metus mauris gravida turpis.
-        \item \textbf{Vestibulum et massa diam}. Phasellus fermentum augue non
-        nulla accumsan, non rhoncus lectus condimentum.
-    \end{enumerate}
+    \vspace{1ex}
+    \textbf{Die Konfrontation im Detail:}
+    \begin{table}
+        \centering
+        \renewcommand{\arraystretch}{1.4}
+        \begin{tabular}{lll}
+            \toprule
+            \textbf{Thema} & \textbf{Quelle} & \textbf{Angezeigt wird} \\
+            \midrule
+            Datenlecks     & HaveIBeenPwned     & Leaks, betroffene Daten \\
+            IP-Adresse     & Webserver-Anfrage  & Standort, Anbieter \\
+            Fingerprint    & FingerprintJS      & ID, Merkmale \\
+            Tracking-Pixel & Bild in der E-Mail & Öffnungszeit, IP, Gerät \\
+            \bottomrule
+        \end{tabular}
+    \end{table}
+
+    \vspace{1ex}
+    \begin{center}
+        Nach jedem Thema:
+        \textbf{„Wusstest du das?“} $\cdot$ \textbf{„Wie beunruhigend ist das?“}
+    \end{center}
 
 \end{block}
 
-\begin{block}{Fusce aliquam magna velit}
+\begin{block}{Aufbau der Umfrage: Konfrontation}
 
     Et rutrum ex euismod vel. Pellentesque ultricies, velit in fermentum
     vestibulum, lectus nisi pretium nibh, sit amet aliquam lectus augue vel
@@ -49,7 +69,7 @@
 
 \end{block}
 
-\begin{block}{Nam cursus consequat egestas}
+\begin{block}{Aufbau der Umfrage: Empfehlung}
 
     Nulla eget sem quam. Ut aliquam volutpat nisi vestibulum convallis. Nunc a
     lectus et eros facilisis hendrerit eu non urna. Interdum et malesuada fames
